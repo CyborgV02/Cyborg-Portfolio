@@ -24,16 +24,6 @@
   --pad-x: clamp(16px, 5vw, 80px);                   /* side padding, shrinks on phones */
 }
 
-:root[data-theme="dark"] {
-  color-scheme: only dark;
-  --ink: #F5F5F5;
-  --blue: #006CBB;
-  --sky: #1E3042;
-  --orange: #E60012;
-  --paper: #151515;
-  --white: #242424;
-}
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -69,7 +59,6 @@ section[id] { scroll-margin-top: 96px; } /* keeps headings clear of the sticky n
 .btn-white { background: var(--white); }
 .btn-sm { min-height: 44px; font-size: 14px; padding: 0 16px; }
 .btn-row { display: flex; gap: 16px; flex-wrap: wrap; }
-.theme-toggle { white-space: nowrap; }
 /* Placeholder shown wherever an image is missing */
 .ph {
   display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px;
@@ -77,15 +66,6 @@ section[id] { scroll-margin-top: 96px; } /* keeps headings clear of the sticky n
   background: repeating-linear-gradient(45deg, #fff 0 12px, #D7ECFF 12px 24px);
   font: 800 13px var(--font-body); text-transform: uppercase;
 }
-:root[data-theme="dark"] .ph {
-  background: repeating-linear-gradient(45deg, #242424 0 12px, #303B49 12px 24px);
-}
-:root[data-theme="dark"] .band-orange,
-:root[data-theme="dark"] .tag-orange,
-:root[data-theme="dark"] .btn:not(.btn-white) { color: #fff; }
-:root[data-theme="dark"] .card-body p,
-:root[data-theme="dark"] .featured-body p { color: #D1D8E2; }
-:root[data-theme="dark"] .featured-body .btn.vb { color: #fff; }
 .h2 { font: 400 clamp(18px, 2.6vw, 28px)/1.3 var(--font-display); margin: 0 0 40px; }
 .h2-sm { font-size: clamp(16px, 2vw, 22px); margin: 56px 0 20px; }
 
