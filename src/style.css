@@ -4,6 +4,8 @@
    ===================================================================== */
 
 :root {
+  color-scheme: light;
+
   /* ---- COLOURS (change these to recolour everything) ---- */
   --ink: #101028;      /* outlines and text */
   --blue: #0070EC;     /* Mega Blue: contact band, logo */
