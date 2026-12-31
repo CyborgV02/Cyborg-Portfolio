@@ -4,7 +4,7 @@
    ===================================================================== */
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
 
   /* ---- COLOURS (change these to recolour everything) ---- */
   --ink: #101028;      /* outlines and text */
