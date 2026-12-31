@@ -83,11 +83,11 @@ export const projects = [
     projectType: 'AA Project',
     organization: 'Limbic Entertainment',
     responsibilities: ['Conducted post-release game testing to identify, document, and report bugs and gameplay issues.', 'Collaborated closely with developers and game designers to investigate reported issues, communicate findings, and support bug resolution.' , 'Contributed to improving game stability and overall player experience through ongoing QA testing and feedback.'],
-    thumbnail: 'projects/corsair-cove/corsair-cove-key-art.png',
+    thumbnail: 'projects/corsair-cove/corsair-cove-key-art.webp',
     gallery: [
-      { src: 'projects/corsair-cove/corsair-cove-big-statue.png', alt: 'Corsair Cove big statue' },
-      { src: 'projects/corsair-cove/corsair-cove-beauty-shot-2.png', alt: 'Corsair Cove beauty shot 2' },
-      { src: 'projects/corsair-cove/corsair-cove-beauty-shot-3.png', alt: 'Corsair Cove beauty shot 3' },
+      { src: 'projects/corsair-cove/corsair-cove-big-statue.webp', alt: 'Corsair Cove big statue' },
+      { src: 'projects/corsair-cove/corsair-cove-beauty-shot-2.webp', alt: 'Corsair Cove beauty shot 2' },
+      { src: 'projects/corsair-cove/corsair-cove-beauty-shot-3.webp', alt: 'Corsair Cove beauty shot 3' },
     ],
     videos: [],
     externalLinks: [{ label: 'Steam', url: 'https://store.steampowered.com/app/1368140/Corsair_Cove/', icon: 'steam' }],
@@ -106,7 +106,7 @@ export const projects = [
     ],
     role: 'Game Programmer & Level Designer',
     technologies: ['Unity','C#'],
-    thumbnail: 'projects/shade/shade-thumbnail.png',
+    thumbnail: 'projects/shade/shade-thumbnail.webp',
     externalLinks: [
       { label: 'itch.io', url: 'https://sohilalaasar.itch.io/shade' },
     ],
@@ -125,7 +125,7 @@ export const projects = [
     ],
     role: 'Game Designer',
     technologies: ['Unity', 'C#'],
-    thumbnail: 'projects/mad-the-cook/mad-the-cook-thumbnail.png',
+    thumbnail: 'projects/mad-the-cook/mad-the-cook-thumbnail.webp',
     externalLinks: [
       { label: 'itch.io', url: 'https://gravityahmed.itch.io/mad-the-cook' },
     ],

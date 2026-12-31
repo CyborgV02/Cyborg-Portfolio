@@ -22,7 +22,7 @@ export const site = {
   // 1. Put your photo in the  public/images/  folder (e.g. pfp.jpg)
   // 2. Set the path below to 'images/pfp.jpg'
   // Leave it as '' to show the placeholder box instead.
-  pfp: 'images/pfp.jpg',
+  pfp: 'images/pfp.webp',
   pfpLabel: 'Me', // small caption under the photo, set '' to hide
 
   // CV download button (navbar). Put your PDF in  public/  and name it here.

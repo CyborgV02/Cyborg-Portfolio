@@ -50,9 +50,9 @@ const steamIcon = (className) =>
 const paragraphs = (t) => (Array.isArray(t) ? t : [t]).filter(Boolean).map((x) => `<p>${x}</p>`).join('');
 
 // Shows the image if there is one, otherwise a clearly labelled placeholder box.
-const picture = (src, alt, label, extra = '') =>
+const picture = (src, alt, label, eager = false) =>
   src
-    ? `<img class="pt" src="${asset(src)}" alt="${alt}" loading="lazy" ${extra}>`
+    ? `<img class="pt" src="${asset(src)}" alt="${alt}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"${eager ? ' fetchpriority="high"' : ''}>`
     : `<div class="ph pt" role="img" aria-label="${alt}">${label}</div>`;
 
 const projectRoleBadges = (p) => [
@@ -94,7 +94,7 @@ const hero = () => `
     </div>
     <div class="pfp card">
       ${site.pfp
-        ? `<img src="${asset(site.pfp)}" alt="Photo of ${site.name}">`
+        ? `<img src="${asset(site.pfp)}" alt="Photo of ${site.name}" loading="eager" fetchpriority="high" decoding="async">`
         : `<div class="ph" role="img" aria-label="Profile photo placeholder">Profile photo<br>(set it in site.js)</div>`}
       ${site.pfpLabel ? `<div class="px pfp-label">${site.pfpLabel}</div>` : ''}
     </div>
@@ -200,7 +200,7 @@ const projectPage = (p) => {
     <p class="lead">${p.description}</p>
     ${meta.length ? `<div class="meta-grid">${meta.map(([k, v]) => `<div class="card meta"><div class="px">${k}</div><strong>${v}</strong>${k === 'ROLE' ? projectRoleBadges(p) : ''}</div>`).join('')}</div>` : ''}
 
-    <div class="card main-shot">${picture(p.thumbnail, `${p.title} main image`, 'Main thumbnail missing<br>add one in projects.js')}</div>
+    <div class="card main-shot">${picture(p.thumbnail, `${p.title} main image`, 'Main thumbnail missing<br>add one in projects.js', true)}</div>
 
     <div class="project-cols">
       <div>
@@ -218,7 +218,7 @@ const projectPage = (p) => {
     ${p.gallery.length ? `<h2 class="h2 h2-sm">Screenshots</h2>
       <div class="gallery">${p.gallery.map((g) => `
         <figure class="card shot">${g.src
-          ? `<button class="zoom" data-zoom="${asset(g.src)}" data-alt="${g.alt || ''}" aria-label="Enlarge: ${g.alt || 'screenshot'}"><img class="pt" src="${asset(g.src)}" alt="${g.alt || ''}" loading="lazy"></button>`
+          ? `<button class="zoom" data-zoom="${asset(g.src)}" data-alt="${g.alt || ''}" aria-label="Enlarge: ${g.alt || 'screenshot'}"><img class="pt" src="${asset(g.src)}" alt="${g.alt || ''}" loading="lazy" decoding="async"></button>`
           : `<div class="ph">${g.alt || 'Screenshot missing'}</div>`}</figure>`).join('')}</div>` : ''}
 
     ${related.length ? `<h2 class="h2 h2-sm">More projects</h2><div class="grid-2">${related.map(cardSmall).join('')}</div>` : ''}
