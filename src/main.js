@@ -46,6 +46,37 @@ const asset = (path) =>
 const steamIcon = (className) =>
   `<img class="${className}" src="${asset('images/Steam_icon_logo.svg')}" alt="" aria-hidden="true">`;
 
+const themeStorageKey = 'portfolio-theme';
+let savedTheme = 'light';
+try {
+  savedTheme = localStorage.getItem(themeStorageKey) === 'dark' ? 'dark' : 'light';
+} catch (error) {
+  console.warn('Could not read the saved theme preference:', error);
+}
+document.documentElement.dataset.theme = savedTheme;
+
+const themeToggle = () => {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  return `<button class="btn btn-white btn-sm theme-toggle" id="theme-toggle" type="button" aria-pressed="${isDark}" aria-label="Switch to ${isDark ? 'light' : 'dark'} mode">${isDark ? 'Light mode' : 'Dark mode'}</button>`;
+};
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const isDark = theme === 'dark';
+  const button = $('#theme-toggle');
+  if (button) {
+    button.textContent = isDark ? 'Light mode' : 'Dark mode';
+    button.setAttribute('aria-pressed', String(isDark));
+    button.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+  }
+  $('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0E1726' : '#0070EC');
+  try {
+    localStorage.setItem(themeStorageKey, theme);
+  } catch (error) {
+    console.warn('Could not save the theme preference:', error);
+  }
+}
+
 // Accepts a string or a list of strings and returns <p> paragraphs.
 const paragraphs = (t) => (Array.isArray(t) ? t : [t]).filter(Boolean).map((x) => `<p>${x}</p>`).join('');
 
@@ -74,6 +105,7 @@ const header = () => `
     </nav>
     <div class="header-actions">
       ${site.cv ? `<a class="btn btn-sm" href="${asset(site.cv)}" download>Download CV ↓</a>` : ''}
+      ${themeToggle()}
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
       </button>
@@ -192,7 +224,7 @@ const projectPage = (p) => {
   return `
   <header class="site-header">
     <a class="logo" href="#/">${site.name}</a>
-    <div class="header-actions"><a class="btn btn-white btn-sm" href="#/work">← Back to all projects</a></div>
+    <div class="header-actions">${themeToggle()}<a class="btn btn-white btn-sm" href="#/work">← Back to all projects</a></div>
   </header>
   <main class="project">
     ${projectBadges(p)}
@@ -280,6 +312,10 @@ function highlightNav() {
 // ---------- 7. INTERACTIONS (menu, video embeds, image zoom) ----------
 document.addEventListener('click', (e) => {
   const t = e.target;
+
+  if (t.closest('#theme-toggle')) {
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  }
 
   // Mobile menu open/close
   const burger = t.closest('#burger');
